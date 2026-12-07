@@ -1,0 +1,30 @@
+---
+- name: Setup Web Servers - Intermediate 03
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: 1. Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: 2. Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: 3. Start and Enable Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: 4. Create Hello Page
+      copy:
+        content: "Hello from Ansible Fleet - Intermediate 03 - Managed by Ansible"
+        dest: /var/www/html/index.html
+        mode: '0644'
+
+    - name: 5. Show Success
+      debug:
+        msg: "Nginx installed and running on {{ inventory_hostname }}"
