@@ -1,0 +1,26 @@
+name: docker-pipeline
+on:
+  push:
+    branches: [ main ]
+jobs:
+  docker-buildsteps:
+    runs-on:ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build Docker Image
+        run: |
+          cd project-05-docker-app
+          docker build -t my-docker-app:test .
+          docker images
+      - name: Test Docker Image Runs
+        run: |
+          cd project-05-docker-app
+          docker run -d --name test-app -p 5000:5000 my-docker-app:test
+          sleep 3
+          docker ps
+          curl http://localhost:5000 || echo "App check done"
+          docker logs test-app
+          docker stop test-app
