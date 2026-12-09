@@ -1,0 +1,20 @@
+name: GitOps Deploy
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Terraform Plan
+        run: |
+          cd terraform
+          terraform init
+          terraform plan
+      # terraform apply is commented out to avoid 【entity-AWS¦canonical_name=AWS】 bill
+      # Uncomment only when you want to do a demo:
+      # - name: Terraform Apply
+      #   run: |
+      #     cd terraform
+      #     terraform apply -auto-approve
